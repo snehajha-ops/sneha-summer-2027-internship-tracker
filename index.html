@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneha's Summer 2027 Internship Tracker</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#17203a;--muted:#667085;--line:#e4e7f0;--accent:#6c4cf1;--accent2:#00a6a6;--good:#12b76a;--warn:#f79009;--bad:#f04438;--shadow:0 10px 30px rgba(23,32,58,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#24135f,#6c4cf1 55%,#00a6a6);color:#fff;padding:44px 20px 70px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+h1{margin:0 0 8px;font-size:clamp(30px,5vw,48px);letter-spacing:-.02em}
+.sub{opacity:.92;max-width:760px;line-height:1.55}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 11px;border-radius:999px;font-size:13px}
+main{margin-top:-42px;padding-bottom:56px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.stat b{font-size:32px;display:block}.stat span{color:var(--muted);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-top:16px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+label{font-size:12px;color:var(--muted);display:block;margin:0 0 5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+button{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:650;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#eef0ff;color:var(--accent)}button.ghost{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);transition:.18s}
+.card:hover{transform:translateY(-2px)}
+.card h3{margin:0 0 4px;font-size:19px}.role{color:var(--muted);line-height:1.4}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tag{font-size:12px;padding:4px 8px;border-radius:999px;background:#eef0ff;color:#4630b8;font-weight:600}
+.tag.track{background:#e6f7f7;color:#007373}.tag.status{background:#fff4e5;color:#b54708}
+.bar{height:10px;background:#eceef5;border-radius:999px;overflow:hidden}.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s}
+.fill.offer{background:var(--good)}.fill.rejected,.fill.withdrawn{background:var(--bad)}
+.stages{display:flex;justify-content:space-between;margin-top:8px;font-size:10.5px;color:var(--muted);gap:2px}
+.stages span{flex:1;text-align:center}.stages span.on{color:var(--accent);font-weight:750}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+a{color:var(--accent);font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+.empty{text-align:center;padding:54px 20px;color:var(--muted)}
+.empty .big{font-size:44px;margin-bottom:8px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:650}
+.notes{white-space:pre-wrap;color:var(--muted);font-size:14px;line-height:1.5;margin-top:8px}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.mini{margin:9px 0}.mini .row{margin:0 0 5px;font-size:13px}.mini .bar{height:8px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 18px 34px}
+.updated{font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Sneha's Internship Tracker</h1>
+<div class="sub">Summer 2027 applications across the US, updated daily. Every role gets its own progress bar, from saved to offer.</div>
+<div class="pills"><span class="pill">Healthcare Operations</span><span class="pill">Project / Program Management</span><span class="pill">Data / Business Analytics</span><span class="pill">Anywhere in the US</span></div>
+</div></header>
+
+<main class="wrap">
+<section class="stats" id="stats"></section>
+
+<section class="panel">
+<div class="controls">
+<div><label for="q">Search</label><input id="q" placeholder="Company, role, location..."></div>
+<div><label for="track">Track</label><select id="track"><option value="">All tracks</option></select></div>
+<div><label for="status">Status</label><select id="status"><option value="">All statuses</option></select></div>
+<div><label for="sort">Sort</label><select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="progress">Furthest along</option><option value="company">Company A-Z</option></select></div>
+</div>
+<div class="updated" id="updated"></div>
+</section>
+
+<section class="panel"><h2 style="margin-top:0">Pipeline at a glance</h2><div class="bars" id="pipeline"></div></section>
+
+<section id="list" class="grid"></section>
+<div id="empty" class="panel empty" hidden><div class="big">🚀</div><h2>No applications here yet</h2><p>The daily application run will add roles here as they are submitted. Try clearing the filters if you expected to see something.</p></div>
+
+<section class="panel">
+<h2 style="margin-top:0">Add or update an application</h2>
+<p style="color:var(--muted)">Manual entries are saved in this browser. Daily automated applications are published to this page from the tracker data file.</p>
+<form id="addForm"><div class="formgrid">
+<div><label>Company</label><input name="company" required placeholder="Company name"></div>
+<div><label>Role</label><input name="role" required placeholder="Intern role title"></div>
+<div><label>Track</label><select name="track" id="formTrack"></select></div>
+<div><label>Location</label><input name="location" placeholder="Remote / City, ST"></div>
+<div><label>Date applied</label><input name="dateApplied" type="date"></div>
+<div><label>Status</label><select name="status" id="formStatus"></select></div>
+<div><label>Application link</label><input name="link" type="url" placeholder="https://..."></div>
+<div><label>Deadline</label><input name="deadline" type="date"></div>
+</div>
+<div style="margin-top:12px"><label>Notes</label><textarea name="notes" rows="2" placeholder="Recruiter, assessment, next step..."></textarea></div>
+<div class="row"><button type="submit">Add application</button><button type="button" class="ghost" id="clearLocal">Clear my manual entries</button></div>
+</form>
+</section>
+</main>
+<footer>Built for Sneha Jha · Summer 2027 · Progress: Saved → Applying → Applied → Assessment → Interview → Offer</footer>
+
+<script>
+const STAGES=["Saved","Applying","Applied","Assessment","Interview","Offer"];
+const STATUSES=[...STAGES,"Rejected","Withdrawn"];
+const TRACKS=["Healthcare Operations","Project / Program Management","Data / Business Analytics","Other"];
+let published=[], local=JSON.parse(localStorage.getItem("manualApplications")||"[]"), updatedAt="";
+const $=id=>document.getElementById(id);
+function fillSelect(el,items){items.forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;el.appendChild(o)})}
+fillSelect($("track"),TRACKS); fillSelect($("status"),STATUSES); fillSelect($("formTrack"),TRACKS); fillSelect($("formStatus"),STATUSES);
+$("formStatus").value="Applied";
+function progress(a){ if(a.status==="Offer")return 100; if(a.status==="Rejected"||a.status==="Withdrawn")return 100; const i=STAGES.indexOf(a.status); return i<0?0:Math.round(i/(STAGES.length-1)*100); }
+function all(){ const map=new Map(); [...published,...local].forEach(a=>map.set(a.id||a.company+"|"+a.role+"|"+a.dateApplied,a)); return [...map.values()]; }
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(d){ if(!d)return "Date not set"; const x=new Date(d+"T12:00:00"); return isNaN(x)?d:x.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}); }
+function render(){
+ const apps=all();
+ const counts={total:apps.length,applied:apps.filter(a=>["Applied","Assessment","Interview","Offer"].includes(a.status)).length,active:apps.filter(a=>["Assessment","Interview"].includes(a.status)).length,offers:apps.filter(a=>a.status==="Offer").length};
+ $("stats").innerHTML=[["Total tracked",counts.total],["Applications submitted",counts.applied],["Assessments + interviews",counts.active],["Offers",counts.offers]].map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+ $("updated").textContent=updatedAt?`Tracker data last updated ${fmt(updatedAt)} · Showing ${apps.length} application${apps.length===1?"":"s"}`:"";
+ // pipeline
+ const byStatus=STATUSES.map(s=>[s,apps.filter(a=>a.status===s).length]).filter(([,n])=>n||STAGES.includes(s));
+ const byTrack=TRACKS.map(t=>[t,apps.filter(a=>a.track===t).length]);
+ const maxS=Math.max(1,...byStatus.map(x=>x[1])), maxT=Math.max(1,...byTrack.map(x=>x[1]));
+ $("pipeline").innerHTML=`<div><h3>By stage</h3>${byStatus.map(([s,n])=>`<div class="mini"><div class="row"><span>${s}</span><b>${n}</b></div><div class="bar"><div class="fill" style="width:${n/maxS*100}%"></div></div></div>`).join("")}</div>
+ <div><h3>By track</h3>${byTrack.map(([t,n])=>`<div class="mini"><div class="row"><span>${t}</span><b>${n}</b></div><div class="bar"><div class="fill" style="width:${n/maxT*100}%"></div></div></div>`).join("")}</div>`;
+ const q=$("q").value.toLowerCase(), tr=$("track").value, st=$("status").value, sort=$("sort").value;
+ let rows=apps.filter(a=>(!tr||a.track===tr)&&(!st||a.status===st)&&(!q||JSON.stringify(a).toLowerCase().includes(q)));
+ rows.sort((a,b)=> sort==="company"?a.company.localeCompare(b.company): sort==="progress"?progress(b)-progress(a): sort==="old"?String(a.dateApplied).localeCompare(String(b.dateApplied)):String(b.dateApplied).localeCompare(String(a.dateApplied)));
+ $("empty").hidden=rows.length>0;
+ $("list").innerHTML=rows.map(a=>{const p=progress(a), idx=STAGES.indexOf(a.status); return `<article class="card">
+   <h3>${esc(a.company)}</h3><div class="role">${esc(a.role)}</div>
+   <div class="meta"><span class="tag track">${esc(a.track||"Other")}</span><span class="tag status">${esc(a.status)}</span>${a.location?`<span class="tag">📍 ${esc(a.location)}</span>`:""}</div>
+   <div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><div class="fill ${a.status.toLowerCase()}" style="width:${p}%"></div></div>
+   <div class="stages">${STAGES.map((s,i)=>`<span class="${i<=idx?"on":""}">${s}</span>`).join("")}</div>
+   <div class="row"><span style="color:var(--muted);font-size:13px">Applied ${fmt(a.dateApplied)}${a.deadline?`<br>Deadline ${fmt(a.deadline)}`:""}</span><b>${p}%</b></div>
+   ${a.link?`<div style="margin-top:10px"><a href="${esc(a.link)}" target="_blank" rel="noopener">View posting ↗</a></div>`:""}
+   ${a.notes?`<details><summary>Notes</summary><div class="notes">${esc(a.notes)}</div></details>`:""}
+ </article>`}).join("");
+}
+["q","track","status","sort"].forEach(id=>$(id).addEventListener("input",render));
+$("addForm").addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.id="manual-"+Date.now();if(!d.dateApplied)d.dateApplied=new Date().toISOString().slice(0,10);local.push(d);localStorage.setItem("manualApplications",JSON.stringify(local));e.target.reset();$("formStatus").value="Applied";render();window.scrollTo({top:$("list").offsetTop-20,behavior:"smooth"});});
+$("clearLocal").addEventListener("click",()=>{if(confirm("Remove manual entries saved in this browser? Published applications stay.")){local=[];localStorage.removeItem("manualApplications");render();}});
+fetch("applications.json?ts="+Date.now()).then(r=>r.json()).then(d=>{published=d.applications||[];updatedAt=d.updatedAt||"";render();}).catch(()=>render());
+render();
+</script>
+</body>
+</html>
